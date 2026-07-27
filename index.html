@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI-Powered Sentiment Analysis Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>AI-Powered Sentiment Analysis Dashboard</h1>
+
+    <form action="/analyze" method="POST">
+
+        <label><b>Enter Product URL</b></label>
+
+        <br><br>
+
+       <input type="text" name="product_url" placeholder="Paste Trustpilot Product URL Here" value="{{ product_url or '' }}" required>
+
+        <br><br>
+
+        <button type="submit">
+            Analyze
+        </button>
+
+    </form>
+
+    {% if error %}
+
+    <div class="error">
+
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+    {% if results %}
+
+    <hr>
+
+    <h2>Total Reviews: {{ total_reviews }}</h2>
+
+    <table>
+
+        <tr>
+
+            <th>Review</th>
+
+            <th>Sentiment</th>
+
+        </tr>
+
+        {% for item in results %}
+
+        <tr>
+
+            <td>{{ item.review }}</td>
+
+            <td>
+
+                {% if item.sentiment=="Positive" %}
+
+                <span class="positive">
+                    {{ item.sentiment }}
+                </span>
+
+                {% elif item.sentiment=="Negative" %}
+
+                <span class="negative">
+                    {{ item.sentiment }}
+                </span>
+
+                {% else %}
+
+                <span class="neutral">
+                    {{ item.sentiment }}
+                </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+
+    <h2>Bar Chart</h2>
+
+    {{ bar_chart | safe }}
+
+    <br><br>
+
+    <h2>Pie Chart</h2>
+
+    {{ pie_chart | safe }}
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
